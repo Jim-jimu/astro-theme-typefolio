@@ -57,7 +57,7 @@ Typefolio is a professional, elegant, static-fast publishing template built with
   - [Expressive Code](https://expressive-code.com/) code blocks and syntax highlighter
   - Github card
   - Responsive image sizing, text colors, and pseudocode blocks
-  - Wider long-form article layout with an independently scrollable table of contents
+  - Optional wider article layout with an independently scrollable table of contents
 - Project pages and showcase sections
 - Gallery index with horizontally scrollable photography collections
 - Local bilingual font 🇬🇧 🇨🇳
@@ -161,6 +161,7 @@ pnpm preview
   - Set `siteConfig.url` to your own production domain.
   - Update `giscusConfig` with your repository and discussion category details.
   - Toggle comment blocks through `commentDisplayConfig`.
+  - Set `blogLayoutConfig.articleWidth` to `"default"` to preserve the original blog layout (the default), or `"80ch"` to opt into a wider article layout. The desktop table of contents scrolls independently in both modes; other pages keep their existing widths.
 - Edit `astro.config.ts` when you need to change integrations or site-wide markdown behavior.
   - KaTeX, autolinked headings, external link behavior, backlinks, admonitions, and reading-time support are wired here.
   - The web manifest and icon generation settings also live here.
@@ -227,19 +228,33 @@ giscus: true
 
 ### Technical Writing Syntax
 
-Blog posts use a wider reading layout than other pages. On desktop, the article body is capped at
-`80ch`, while the table of contents has its own scrollbar when it exceeds `60vh`. The layout remains
-single-column on smaller screens.
+Blog posts preserve the original layout by default. To use a wider reading layout, change
+`blogLayoutConfig.articleWidth` in `src/site.config.ts` from `"default"` to `"80ch"`. The wider mode caps
+the article body at `80ch`. In both modes, the desktop table of contents has its own scrollbar when it
+exceeds `60vh`, smaller screens use a single column, and other pages retain their existing widths.
 
 #### Image width
 
-Append a width attribute directly after a Markdown image. Percentages greater than `0%` and up to
-`100%`, and pixel widths from `1px` to `4096px`, are supported; images never overflow the article body.
+In `.md` files, append a width attribute directly after a Markdown image. Percentages greater than
+`0%` and up to `100%`, and pixel widths from `1px` to `4096px`, are supported; images never overflow the
+article body.
 
 ```md
 ![Architecture diagram](./architecture.png){width=75%}
 ![Detail view](./detail.png){width=480px}
 ```
+
+In `.mdx` files, escape both braces so MDX treats the attribute as text for the image-width plugin
+instead of parsing it as a JavaScript expression:
+
+```mdx
+![Architecture diagram](./architecture.png)\{width=75%\}
+![Detail view](./detail.png)\{width=480px\}
+```
+
+This width suffix is a Typefolio extension. For more control over image attributes in MDX, you can
+also import Astro's [`Image` component](https://docs.astro.build/en/guides/images/#images-in-mdx-files)
+from `astro:assets`.
 
 #### Text color
 

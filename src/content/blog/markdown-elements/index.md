@@ -209,9 +209,32 @@ Image in the same folder: `src/content/blog/markdown-elements/logo.webp`
 
 ![Astro theme typefolio logo](./logo.webp)
 
-Set a responsive width by appending a width attribute directly after the image:
+In `.md` files, set a responsive width by appending a width attribute directly after the image:
 
 ![Astro theme typefolio logo at half width](./logo.webp){width=50%}
+
+Percentages greater than `0%` and up to `100%`, and pixel widths from `1px` to `4096px`, are supported.
+Images remain constrained to the article body.
+
+In `.mdx` files, escape both braces so MDX does not interpret the width attribute as a JavaScript
+expression:
+
+```mdx
+![Astro theme typefolio logo at three-quarter width](./logo.webp)\{width=75%\}
+![Astro theme typefolio logo at a fixed width](./logo.webp)\{width=480px\}
+```
+
+The width suffix is a Typefolio extension. MDX authors can also use Astro's `Image` component from
+`astro:assets` when they need more control over image attributes.
+
+## Article layout
+
+Blog posts retain the original layout by default. Set `blogLayoutConfig.articleWidth` in
+`src/site.config.ts` to `"80ch"` to opt into a wider article body, or `"default"` to keep the original
+width. Other pages keep their existing widths.
+
+The desktop table of contents scrolls independently once it exceeds `60vh` in either mode. On smaller
+screens, the layout remains a single column.
 
 ## Colored text
 

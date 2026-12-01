@@ -5,14 +5,19 @@ import TOCHeading from "./TOCHeading.astro";
 
 interface Props {
 	headings: MarkdownHeading[];
+	wide?: boolean;
 }
 
-const { headings } = Astro.props;
+const { headings, wide = false } = Astro.props;
 
 const toc = generateToc(headings);
 ---
 
-<details open class="lg:sticky lg:top-12 lg:order-2 lg:basis-64 lg:shrink-0" data-toc>
+<details
+	open
+	class:list={["lg:sticky lg:top-12 lg:order-2 lg:basis-64", wide ? "lg:shrink-0" : "lg:-me-32"]}
+	data-toc
+>
 	<summary class="title hover:marker:text-accent cursor-pointer text-lg">Table of Contents</summary>
 	<nav
 		class="toc-scrollbar ms-4 lg:max-h-[60vh] lg:w-full lg:overflow-y-auto lg:overscroll-contain lg:pe-3"
